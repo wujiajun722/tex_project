@@ -1,0 +1,222 @@
+\documentclass[12pt, ]{ctexbook}
+\usepackage{amsmath, amsthm, amssymb, appendix, bm, graphicx, mathrsfs}
+\usepackage{verbatim}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings} 
+\usepackage{xcolor} 
+\usepackage{fontspec}
+\usepackage{geometry}
+\geometry{a4paper,centering,scale=0.8}
+\usepackage{draftwatermark}         % 所有页加水印
+\usepackage{float}
+%\usepackage[firstpage]{draftwatermark} % 只有第一页加水印
+\SetWatermarkText{$W^uJ^{ia}J^{un}$}           % 设置水印内容
+%\SetWatermarkText{\includegraphics{fig/texlion.png}}         % 设置水印logo
+\SetWatermarkLightness{0.9}             % 设置水印透明度 0-1
+
+
+\usepackage{float}
+\usepackage{asymptote}
+\usepackage{draftwatermark}         % 所有页加水印
+\usepackage{subfigure}
+\usepackage{pdfpages}
+
+\usepackage{pifont}					%插入带有圈的数字例如\ding{172}
+\usepackage{caption}				%插入无编号的图
+\ctexset{
+	chapter = {name = {第,章},number = \chinese{chapter}},
+	section = {name=\S,number = \arabic{chapter}.\arabic{section}},
+	subsection = {name = {,、},number = \chinese{subsection}},
+}
+
+
+\title{{\Huge{\textbf{书模板}}}\\}
+\author{吴嘉军}
+\date{\today}
+\linespread{1.5}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{example}[theorem]{例}
+\newtheorem{proposition}[theorem]{命题}
+
+\newcommand{\HRule}{\rule{\linewidth}{1.5mm}}
+
+\geometry{a4paper,centering,scale=0.8}
+%\usepackage[firstpage]{draftwatermark} % 只有第一页加水印
+\SetWatermarkText{$W^uJ^{ia}J^{un}$}           % 设置水印内容
+%\SetWatermarkText{\includegraphics{fig/texlion.png}}         % 设置水印logo
+\SetWatermarkLightness{0.9}             % 设置水印透明度 0-1
+\SetWatermarkScale{1} 
+
+
+%定义正文里的页眉页脚
+\usepackage{fancyhdr} % 引入fancyhdr宏包
+\usepackage{lastpage}
+\pagestyle{fancy} % 设置页面风格为fancy
+%\fancyhf{} % 清除默认页眉页脚设置
+%\fancyhead[L]{\textbf{莲塘四中信息处}} % 在页眉左边设置文本
+%\fancyhead[C]{} % 在页眉中间设置文本
+%\fancyhead[R]{Page \thepage\ of \pageref{LastPage}} % 在页眉右边设置文本
+
+
+\renewcommand{\headrulewidth}{1.5pt} % 页眉下方的横线粗细
+\renewcommand{\footrulewidth}{0pt} % 页脚横线粗细（这里设置为0pt表示没有横线）
+
+
+
+
+% 定义目录页的页眉页脚
+\fancypagestyle{dirpage}{
+  \fancyhf{}
+  \fancyhead[L]{\textbf{目录左页眉}} % 在页眉左边设置文本
+  
+  \fancyhead[R]{\thepage}
+  \renewcommand{\headrulewidth}{1.5pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% 定义封面页的页眉页脚
+\fancypagestyle{coverpage}{
+  \fancyhf{}
+  \fancyhead[L]{
+  \begin{figure}[H]
+	  \includegraphics[height = 2cm]{Figures/logo}
+	  \label{fig:logo}
+  \end{figure}封面左前言
+  }
+  \fancyhead[R]{封面右前言\\[0.5cm]}
+  \renewcommand{\headrulewidth}{1.5pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+
+% 定义前言页的页眉页脚
+\fancypagestyle{foreword}{
+  \fancyhf{}
+  \fancyhead[L]{\textbf{前言左页眉}}
+  \fancyhead[R]{\textbf{前言右页眉}}
+  \renewcommand{\headrulewidth}{1.5pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+
+
+
+
+% 全局设置
+\lstdefinestyle{myStyle}{
+	language=Python,
+	basicstyle=\ttfamily, % 基本代码样式
+	keywordstyle=\color{blue},  % 关键字样式
+	stringstyle=\color{red},   % 字符串样式
+	commentstyle=\color{gray}, % 注释样式
+	morecomment=[l][\color{magenta}]{\#}, % Python注释样式
+	basicstyle={\tiny},
+	numbers=left, % 显示行号在左侧
+	numbersep=5pt, % 行号与文本之间的间距
+	frame=single, % 单边框
+	framerule=0.4pt, % 边框线条宽度
+	rulecolor=\color{black}, % 边框线条颜色
+	xleftmargin=0em, % 左边空白区域大小
+	breaklines=true, % 长行换行
+	showspaces=false, % 不显示空格符
+	showtabs=false, % 不显示制表符
+	tabsize=1, % 制表符占位数
+	backgroundcolor=\color{yellow!50},
+	aboveskip=5pt,
+	belowskip=5pt,
+	linewidth=1\linewidth,
+}
+
+\lstset{
+	style=myStyle,
+}
+
+\ctexset{
+	chapter = {name = {第,章},number = \chinese{chapter}},
+	section = {name= {\S, },number = \arabic{chapter}.\arabic{section}},
+	subsection = {name = {,、},number = \arabic{subsection}},
+	subsubsection = {name = {,、},number = \arabic{subsection}.\arabic{subsubsection}}
+}
+\begin{document}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%封面
+	\maketitle
+	\thispagestyle{empty}
+	\newpage
+	这是笔记的前言部分. 
+	~\\
+	\begin{flushright}
+		\begin{tabular}{c}
+			吴嘉军\\
+			\today
+		\end{tabular}
+	\end{flushright}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%目录
+	\newpage
+	\pagenumbering{Roman}
+	\setcounter{page}{1}
+	\tableofcontents
+	\thispagestyle{dirpage} % 将前言页的样式设置为dirpage
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%正文
+	\newpage
+	
+	\setcounter{page}{1}
+	\pagenumbering{arabic}
+	
+	\chapter{章节标题}
+	
+	在这里可以输入笔记的内容. 
+	
+	\section{小节标题}
+	
+	这是笔记的正文部分. 
+	\subsubsection{这是小小节}
+	这是笔记的正文部分. 
+	
+	
+	
+	
+	
+	
+		y=$\begin{cases}
+		3x+1,&x<0\\
+		2,&x>0\\
+		\end{cases}$
+		
+		\begin{equation}
+			\text{公式里这里放入中文}
+		\end{equation}
+		
+		\begin{comment}
+			%这里是注释，不不编译,不显示内容
+			内容...
+	
+		\end{comment}
+		
+		\begin{lstlisting}
+			这里放入代码
+		\end{lstlisting}
+		\newpage
+		\textbf{\textcolor[rgb]{0.98,0.00,0.00}{Input python source:}}
+		% \lstinputlisting[language=python]{./code/隐函数.py}
+		
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+\end{document}

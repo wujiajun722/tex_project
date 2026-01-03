@@ -1,0 +1,135 @@
+\documentclass[lang=cn,newtx,10pt,scheme=chinese,bibend=bibtex]{elegantbook}
+
+
+\title{C++笔记}
+\author{Wujiajun}
+\date{\today}
+\extrainfo{邮箱： \lstinline{1027764396\@qq.com}}
+\setcounter{tocdepth}{3} %显示目录深度，到第三个等级
+%\logo{logo.png}
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+% 本文档命令
+\usepackage{array}
+\newcommand{\ccr}[1]{\makecell{{\color{#1}\rule{1cm}{1cm}}}} %绘制一个小方格
+
+% 修改标题页的橙色带
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+\usepackage{cprotect}
+\addbibresource[location=local]{math.bib} % 参考文献，不要删除
+
+
+
+\begin{document}
+\maketitle
+\frontmatter
+\tableofcontents
+\mainmatter
+
+%‌\mainmatter是LaTeX中用于标记文档正文部分的命令‌，通常与\frontmatter配合使用，控制页码格式和章节编号。
+	\chapter{章名称}
+	\section{一级标题}
+	
+	正文
+	
+	\subsection{二级标题}
+	
+	正文
+	
+	y=$\begin{cases}
+	3x+1,&x<0\\
+	2,&x>0\\
+	\end{cases}$
+	\begin{equation*}
+	y=3x + b
+	\end{equation*}
+	
+	\subsubsection{三级标题}
+	
+	正文
+	
+	
+	
+	\begin{equation}
+		\text{公式里这里放入中文}
+	\end{equation}
+	
+	\begin{comment}
+		%这里是注释，不不编译,不显示内容
+		内容...
+	\end{comment}
+	
+	\begin{lstlisting}
+	代码第1行
+	代码第2行
+	\end{lstlisting}
+	\subsection{积分的定义}
+	\begin{definition}[可积性] \label{def:int} 
+	设 $ f(x)=\sum\limits_{i=1}^{k} a_i \chi_{A_i}(x)$ 是 $E$ 上的\textbf{非负简单函数}，中文其中 $\{A_1,A_2,\ldots,A_k\}$ 是 $E$ 上的一个可测分割，$a_1,a_2,\ldots,a_k$ 是非负实数。定义 $f$ 在 $E$ 上的积分为 $\int_{a}^b f(x)$
+	\begin{equation}
+	   \label{inter}
+	   \int_{E} f dx = \sum_{i=1}^k a_i m(A_i) \pi \alpha\beta\sigma\gamma\nu\xi\epsilon\varepsilon. \oint_{a}^b\ointop_{a}^b\prod_{i=1}^n
+	\end{equation}
+	一般情况下 $0 \leq \int_{E} f dx \leq \infty$。若 $\int_{E} f dx < \infty$，则称 $f$ 在 $E$ 上可积。
+	\end{definition}
+	
+	
+	% 题目
+	\begin{exercise}
+		这里是题目\cite{Kline}
+	\end{exercise}
+	% 解
+	\begin{solution}
+		这里是解
+	\end{solution}
+	% 证明
+	\begin{proof}
+		这里是证明\cite{Shiye}
+	\end{proof}
+	% 定理
+	\begin{theorem}[XXX定理] \label{thm:fubi} 
+		这里是定理
+	\end{theorem}
+	% 笔记
+	\begin{note}
+		在本模板中，引理（lemma），推论（corollary）的样式和定理~\ref{thm:fubi} 的样式一致，包括颜色，仅仅只有计数器的设置不一样。
+	\end{note}
+	%命题
+	\begin{proposition}[真命题] 
+		这里是一条命题。
+	\end{proposition}
+	% 性质
+	\begin{property}\label{property:cauchy}
+	这里是性质。
+	\begin{enumerate}
+		\item 性质1XXXXX。
+		\item 性质2XXXXX。
+	\end{enumerate}
+	\end{property}
+	% 结论
+	\begin{conclusion}
+		这里写结论。
+	\end{conclusion}
+	\begin{enumerate}
+		\item 结论1XXXXX。
+		\item 结论2XXXXX。
+	\end{enumerate}
+	
+	%作业
+	\begin{problemset}
+	\item 作业1。
+	\item 作业2。
+	\item 作业3。
+	\end{problemset}
+	
+	% 如果想要写入所有的参考文献就需要\nocite{*}语句，没有这条语句，只能生成文档中引用了的参考文献。
+	% \nocite{*}
+	\printbibliography[heading=bibintoc, title=\ebibname]
+	\appendix
+	
+	\chapter{章名称}
+	\section{节标题}
+
+\end{document}
